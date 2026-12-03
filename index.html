@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d15">
+<meta name="description" content="TGC Investment — pusat informasi pasar keuangan, berita ekonomi, wawasan investasi, dan edukasi finansial.">
+<title>TGC INVESTMENT — Market Intelligence</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-icon">T</div><div><h2>TGC <span>INVESTMENT</span></h2><small>MARKET INTELLIGENCE</small></div><button class="close-sidebar" id="closeSidebar">×</button></div>
+  <div class="nav-label">MENU UTAMA</div>
+  <nav class="navigation">
+    <button class="nav-item active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+    <button class="nav-item" data-page="markets"><span>⌁</span> Markets</button>
+    <button class="nav-item" data-page="news"><span>▤</span> News & Updates</button>
+    <button class="nav-item" data-page="watchlist"><span>☆</span> Watchlist</button>
+    <button class="nav-item" data-page="learn"><span>◇</span> Learn & Explore</button>
+  </nav>
+  <div class="nav-label">PREFERENSI</div><nav class="navigation"><button class="nav-item" data-page="settings"><span>⚙</span> Settings</button></nav>
+  <div class="sidebar-bottom">
+    <div class="sidebar-status"><span class="status-dot"></span><div><strong>Data Connection</strong><small id="connectionText">Connecting...</small></div></div>
+    <div class="sidebar-brand"><strong>TGC GROUP</strong><small>Think Beyond. Build the Future.</small></div>
+  </div>
+</aside>
+<main class="main">
+<header class="topbar">
+ <div class="top-left"><button class="menu-toggle" id="menuToggle">☰</button><div><div class="breadcrumb">TGC INVESTMENT / <span id="breadcrumb">Dashboard</span></div><h1 id="pageTitle">Dashboard</h1></div></div>
+ <div class="top-actions"><div class="live-indicator"><span class="status-dot"></span> LIVE UPDATES</div><select id="currencySelect" class="currency-select" aria-label="Currency"><option value="idr">IDR</option><option value="usd">USD</option></select><button class="icon-btn" id="refreshBtn" title="Refresh data">↻</button></div>
+</header>
+<div class="content">
+<section class="page active" id="dashboardPage">
+ <div class="welcome"><div><p class="eyebrow">MARKET INTELLIGENCE PLATFORM</p><h2>Understand Markets. Build Your Perspective.</h2><p>Informasi pasar, berita ekonomi, dan edukasi investasi dalam satu tempat.</p></div><div class="welcome-mark">TGC<span>.</span></div></div>
+ <div class="market-strip">
+  <div class="strip-head"><div><strong>GLOBAL MARKET SNAPSHOT</strong><small>Data pasar yang tersedia dari penyedia eksternal</small></div><span class="live-pill">● LIVE DATA</span></div>
+  <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>{"symbols":[{"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},{"proName":"NASDAQ:NDX","title":"NASDAQ 100"},{"proName":"DJ:DJI","title":"Dow Jones"},{"proName":"TVC:GOLD","title":"Gold"},{"proName":"FX_IDC:USDIDR","title":"USD/IDR"},{"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"},{"proName":"BITSTAMP:ETHUSD","title":"Ethereum"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"en"}</script></div>
+ </div>
+ <div class="stats-grid">
+  <div class="stat-card"><div class="stat-top"><span>Total Crypto Market Cap</span><span class="stat-icon">◈</span></div><h2 id="totalMarketCap">Loading...</h2><small id="marketCapChange">Global crypto market</small></div>
+  <div class="stat-card"><div class="stat-top"><span>24H Crypto Volume</span><span class="stat-icon">↗</span></div><h2 id="totalVolume">Loading...</h2><small>Reported 24-hour volume</small></div>
+  <div class="stat-card"><div class="stat-top"><span>Bitcoin Dominance</span><span class="stat-icon">₿</span></div><h2 id="btcDominance">Loading...</h2><small>Share of crypto market cap</small></div>
+  <div class="stat-card"><div class="stat-top"><span>Assets Monitored</span><span class="stat-icon">◇</span></div><h2 id="trackedAssets">0</h2><small>Your local watchlist</small></div>
+ </div>
+ <div class="section-heading"><div><h2>Market Movers</h2><p>Digital assets ranked by market capitalization</p></div><button class="text-button" data-goto="markets">Explore market →</button></div>
+ <div class="table-card"><div class="table-scroll"><table><thead><tr><th>#</th><th>ASSET</th><th>PRICE</th><th>24H CHANGE</th><th>MARKET CAP</th><th></th></tr></thead><tbody id="dashboardCoins"><tr><td colspan="6" class="loading">Loading market data...</td></tr></tbody></table></div></div>
+ <div class="section-heading"><div><h2>Latest Financial News</h2><p>Headlines from external news feeds</p></div><button class="text-button" data-goto="news">All news →</button></div>
+ <div class="news-grid" id="dashboardNews"><div class="empty-state">Loading latest news...</div></div>
+ <div class="disclaimer">Informasi disediakan untuk tujuan edukasi dan referensi. Data dapat tertunda atau berubah; bukan ajakan membeli/menjual aset atau rekomendasi investasi.</div>
+</section>
+<section class="page" id="marketsPage">
+ <div class="page-intro"><div><h2>Market Overview</h2><p>Pantau indikator pasar global dan aset digital.</p></div></div>
+ <div class="market-strip"><div class="strip-head"><div><strong>GLOBAL FINANCIAL MARKETS</strong><small>Indeks saham, komoditas, valuta asing, dan aset digital</small></div><span class="live-pill">LIVE WIDGET</span></div><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>{"colorTheme":"dark","dateRange":"1D","showChart":true,"locale":"en","width":"100%","height":"520","isTransparent":true,"showSymbolLogo":true,"tabs":[{"title":"Indices","symbols":[{"s":"FOREXCOM:SPXUSD","d":"S&P 500"},{"s":"NASDAQ:NDX","d":"NASDAQ 100"},{"s":"DJ:DJI","d":"Dow Jones"},{"s":"INDEX:NKY","d":"Nikkei 225"}]},{"title":"Forex","symbols":[{"s":"FX:EURUSD"},{"s":"FX:USDJPY"},{"s":"FX_IDC:USDIDR"}]},{"title":"Commodities","symbols":[{"s":"TVC:GOLD","d":"Gold"},{"s":"TVC:SILVER","d":"Silver"},{"s":"NYMEX:CL1!","d":"Crude Oil"}]},{"title":"Crypto","symbols":[{"s":"BITSTAMP:BTCUSD"},{"s":"BITSTAMP:ETHUSD"},{"s":"BINANCE:SOLUSDT"}]}]}</script></div></div>
+ <div class="section-heading"><div><h2>Digital Asset Market</h2><p>Harga, perubahan, volume, dan kapitalisasi pasar</p></div></div>
+ <div class="market-toolbar"><div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari aset digital..."></div><button class="secondary-btn" id="clearSearch">Reset</button></div>
+ <div class="table-card"><div class="table-scroll"><table><thead><tr><th>#</th><th>ASSET</th><th>PRICE</th><th>1H CHANGE</th><th>24H CHANGE</th><th>7D TREND</th><th>VOLUME 24H</th><th>MARKET CAP</th><th></th></tr></thead><tbody id="marketCoins"><tr><td colspan="9" class="loading">Loading...</td></tr></tbody></table></div></div><p class="data-note" id="marketUpdated">Waiting for market data...</p>
+</section>
+<section class="page" id="newsPage">
+ <div class="page-intro news-intro"><div><h2>News & Market Updates</h2><p>Berita ekonomi, bisnis, pasar modal, dan aset digital dari sumber eksternal.</p></div><button class="secondary-btn" id="refreshNews">↻ Refresh News</button></div>
+ <div class="news-toolbar"><span class="live-pill">● AUTO UPDATE · 5 MIN</span><span class="data-note" id="newsUpdated">Memuat berita...</span></div>
+ <div class="news-grid news-grid-large" id="newsList"><div class="empty-state">Mengambil berita terbaru...</div></div>
+ <p class="disclaimer">Judul dan ringkasan berita berasal dari penerbit/sumber eksternal. Waktu publikasi mengikuti informasi feed dan tidak menjamin berita benar-benar seketika.</p>
+</section>
+<section class="page" id="watchlistPage">
+ <div class="page-intro"><div><h2>My Watchlist</h2><p>Simpan aset yang ingin dipantau. Ini hanya daftar pantauan, bukan portofolio atau akun trading.</p></div></div>
+ <div class="watch-grid" id="watchlistCoins"><div class="empty-state">Watchlist masih kosong. Tambahkan aset dari halaman Markets.</div></div>
+</section>
+<section class="page" id="learnPage">
+ <div class="page-intro"><div><h2>Learn & Explore</h2><p>Materi pengantar untuk memahami investasi dan risiko pasar.</p></div></div>
+ <div class="learn-grid">
+  <article class="learn-card"><span class="learn-number">01</span><h3>Dasar Investasi</h3><p>Kenali perbedaan menabung, investasi, dan spekulasi. Pahami tujuan, jangka waktu, dan risiko sebelum mengambil keputusan.</p><a href="https://www.investor.gov/introduction-investing" target="_blank" rel="noopener">Pelajari dasar investasi ↗</a></article>
+  <article class="learn-card"><span class="learn-number">02</span><h3>Memahami Risiko</h3><p>Setiap instrumen memiliki risiko. Pelajari volatilitas, diversifikasi, likuiditas, dan kemungkinan kehilangan nilai.</p><a href="https://www.investor.gov/introduction-investing/investing-basics" target="_blank" rel="noopener">Investing basics ↗</a></article>
+  <article class="learn-card"><span class="learn-number">03</span><h3>Pasar Modal</h3><p>Pelajari fungsi saham, obligasi, indeks, bursa, dan peran pelaku pasar dalam sistem keuangan.</p><a href="https://www.idx.co.id/id/produk/saham/" target="_blank" rel="noopener">Belajar dari BEI ↗</a></article>
+  <article class="learn-card"><span class="learn-number">04</span><h3>Aset Digital</h3><p>Pahami cara kerja aset kripto, blockchain, volatilitas tinggi, keamanan digital, dan risiko regulasi.</p><a href="https://www.investor.gov/introduction-investing/investing-basics/investment-products/crypto-assets" target="_blank" rel="noopener">Crypto asset education ↗</a></article>
+ </div>
+ <div class="disclaimer">Konten edukasi bukan nasihat keuangan, rekomendasi personal, atau instruksi transaksi. Lakukan riset mandiri dan pahami risiko.</div>
+</section>
+<section class="page" id="settingsPage">
+ <div class="page-intro"><div><h2>Settings</h2><p>Atur preferensi tampilan dan pembaruan data.</p></div></div>
+ <div class="settings-card"><h3>General Preferences</h3>
+  <div class="setting-row"><div><strong>Currency Display</strong><p>Pilih mata uang untuk harga aset digital.</p></div><select id="settingsCurrency" class="currency-select"><option value="idr">IDR</option><option value="usd">USD</option></select></div>
+  <div class="setting-row"><div><strong>Auto Refresh Market</strong><p>Perbarui data aset digital setiap 60 detik.</p></div><label class="switch"><input type="checkbox" id="autoRefresh" checked><span></span></label></div>
+ </div>
+ <div class="settings-card"><h3>About TGC Investment</h3><div class="about-info"><div class="about-logo">TGC</div><div><strong>TGC INVESTMENT</strong><p>Market Intelligence & Financial Education</p><small>Developed under TGC GROUP</small></div></div><p class="about-description">TGC Investment menyediakan informasi pasar, berita, dan materi edukasi. Platform ini tidak menerima dana, tidak menyediakan dompet, tidak mengeksekusi transaksi, dan bukan broker atau penasihat investasi.</p></div>
+</section>
+<footer class="footer"><span>© 2026 TGC INVESTMENT</span><span>Developed under TGC GROUP</span></footer>
+</div>
+</main>
+</div>
+<div class="modal" id="coinModal"><div class="modal-box"><button class="modal-close" data-close="coinModal">×</button><div id="coinDetailContent"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
